@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekod Latihan - Parasitologi & Hematologi IPV Ipoh</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .header-box { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; border-radius: 10px; padding: 25px; margin-bottom: 25px; }
+    .card { border: none; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .table-responsive { background: white; border-radius: 10px; padding: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .badge-jam { font-size: 0.95rem; background-color: #198754; }
+    .staf-badge { font-size: 0.85rem; margin: 2px; }
+  </style>
+</head>
+<body>
+
+<div class="container my-4">
+  <!-- Header -->
+  <div class="header-box text-center">
+    <h3 class="fw-bold mb-1">REKOD LATIHAN & KURSUS KAKITANGAN</h3>
+    <h5>Seksyen Parasitologi & Hematologi</h5>
+    <p class="mb-2 text-light opacity-75">Institut Penyelidikan Veterinar (IPV), Ipoh, Perak</p>
+    
+    <!-- Senarai Staf Ditetapkan -->
+    <div class="mt-3 pt-2 border-top border-light border-opacity-25">
+      <small class="d-block mb-1 fw-bold text-warning">Kakitangan Seksyen:</small>
+      <span class="badge bg-light text-dark staf-badge">Dr. Fazly Ann binti Zainalabidin</span>
+      <span class="badge bg-light text-dark staf-badge">Dr. Mukamilliya binti Aziz</span>
+      <span class="badge bg-light text-dark staf-badge">Premaalatha A/P Bathmanaban</span>
+      <span class="badge bg-light text-dark staf-badge">Jubrey bin Musrey</span>
+      <span class="badge bg-light text-dark staf-badge">Erwanas Asmar bin Ismail</span>
+      <span class="badge bg-light text-dark staf-badge">Adnan bin Musbah</span>
+    </div>
+  </div>
+
+  <!-- Borang Input -->
+  <div class="card p-4 mb-4">
+    <h5 class="card-title mb-3 text-primary fw-bold">Tambah Rekod Latihan Baharu</h5>
+    <form id="latihanForm">
+      <div class="row g-3">
+        <!-- Dropdown Nama Kakitangan -->
+        <div class="col-md-6">
+          <label for="namaStaf" class="form-label font-semibold">Nama Kakitangan</label>
+          <select class="form-select" id="namaStaf" required>
+            <option value="">-- Pilih Kakitangan --</option>
+            <option value="DR. FAZLY ANN BINTI ZAINALABIDIN">DR. FAZLY ANN BINTI ZAINALABIDIN</option>
+            <option value="DR. MUKAMILLIYA BINTI AZIZ">DR. MUKAMILLIYA BINTI AZIZ</option>
+            <option value="PREMAALATHA A/P BATHMANABAN">PREMAALATHA A/P BATHMANABAN</option>
+            <option value="JUBREY BIN MUSREY">JUBREY BIN MUSREY</option>
+            <option value="ERWANAS ASMAR BIN ISMAIL">ERWANAS ASMAR BIN ISMAIL</option>
+            <option value="ADNAN BIN MUSBAH">ADNAN BIN MUSBAH</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label for="tajukKursus" class="form-label">Tajuk Kursus / Latihan</label>
+          <input type="text" class="form-control" id="tajukKursus" placeholder="Contoh: Bengkel Diagnostik Parasit" required>
+        </div>
+        <div class="col-md-4">
+          <label for="jenisLatihan" class="form-label">Jenis Latihan</label>
+          <select class="form-select" id="jenisLatihan" required>
+            <option value="">-- Pilih Jenis --</option>
+            <option value="Dalaman (IPV)">Dalaman (IPV)</option>
+            <option value="Luaran (Jabatan)">Luaran (Jabatan)</option>
+            <option value="Persidangan / Seminar">Persidangan / Seminar</option>
+            <option value="Bengkel / Technical Training">Bengkel / Technical Training</option>
+            <option value="Peningkatan Kendiri">Peningkatan Kendiri</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="tempat" class="form-label">Tempat</label>
+          <input type="text" class="form-control" id="tempat" placeholder="Contoh: Makmal Hematologi IPV / Zoom" required>
+        </div>
+        <div class="col-md-4">
+          <label for="anjuran" class="form-label">Anjuran</label>
+          <input type="text" class="form-control" id="anjuran" placeholder="Contoh: IPV Ipoh / DVS Putrajaya" required>
+        </div>
+        
+        <!-- Tarikh & Masa -->
+        <div class="col-md-3">
+          <label for="tarikhMula" class="form-label">Tarikh Mula</label>
+          <input type="date" class="form-control" id="tarikhMula" required>
+        </div>
+        <div class="col-md-3">
+          <label for="tarikhTamat" class="form-label">Tarikh Tamat</label>
+          <input type="date" class="form-control" id="tarikhTamat" required>
+        </div>
+        <div class="col-md-3">
+          <label for="masaMula" class="form-label">Masa Mula Harian</label>
+          <input type="time" class="form-control" id="masaMula" value="08:00" required>
+        </div>
+        <div class="col-md-3">
+          <label for="masaTamat" class="form-label">Masa Tamat Harian</label>
+          <input type="time" class="form-control" id="masaTamat" value="17:00" required>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <small class="text-muted">* Nota: Sistem mengira jam secara automatik dan menolak 1 jam rehat (1:00 PM - 2:00 PM) bagi setiap hari latihan.</small>
+        <button type="submit" class="btn btn-primary px-4 fw-bold">+ Simpan Rekod</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Senarai Jadual -->
+  <div class="table-responsive">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold text-secondary m-0">Senarai Latihan Dihadiri</h5>
+      <div>
+        <button onclick="eksportCSV()" class="btn btn-outline-success btn-sm me-2">Eksport CSV / Excel</button>
+        <button onclick="padamSemua()" class="btn btn-outline-danger btn-sm">Reset Data</button>
+      </div>
+    </div>
+    
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-dark text-center">
+        <tr>
+          <th style="width: 40px;">No</th>
+          <th>Nama Kakitangan</th>
+          <th>Tajuk Kursus</th>
+          <th>Jenis Latihan</th>
+          <th>Tempat</th>
+          <th>Anjuran</th>
+          <th>Tarikh Dihadiri</th>
+          <th>Masa Harian</th>
+          <th>Jumlah Jam (Bersih)</th>
+          <th style="width: 50px;">Tindakan</th>
+        </tr>
+      </thead>
+      <tbody id="senaraiLatihanBody">
+        <!-- Data dimasukkan secara dinamik -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  let senaraiLatihan = JSON.parse(localStorage.getItem('rekod_latihan_ipv')) || [];
+
+  function kiraJumlahJam(tMula, tTamat, mMula, mTamat) {
+    const dMula = new Date(tMula);
+    const dTamat = new Date(tTamat);
+    
+    // Kira jumlah hari latihan
+    const diffTime = Math.abs(dTamat - dMula);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+
+    // Kira jam harian
+    const [hMula, mMina] = mMula.split(':').map(Number);
+    const [hTamat, minTamat] = mTamat.split(':').map(Number);
+    
+    let jamMulaDecimal = hMula + (mMina / 60);
+    let jamTamatDecimal = hTamat + (minTamat / 60);
+
+    let jamSehari = jamTamatDecimal - jamMulaDecimal;
+
+    // Tolak 1 jam rehat sekiranya waktu latihan merentasi waktu 1:00 PM - 2:00 PM (13:00 - 14:00)
+    if (jamMulaDecimal <= 13 && jamTamatDecimal >= 14) {
+      jamSehari -= 1;
+    }
+
+    if (jamSehari < 0) jamSehari = 0;
+
+    return (jamSehari * diffDays).toFixed(1);
+  }
+
+  function formatTarikh(tarikhStr) {
+    const d = new Date(tarikhStr);
+    return d.toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+
+  function paparkanData() {
+    const tbody = document.getElementById('senaraiLatihanBody');
+    tbody.innerHTML = '';
+
+    if (senaraiLatihan.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="10" class="text-center text-muted py-4">Tiada rekod latihan disimpan lagi.</td></tr>`;
+      return;
+    }
+
+    senaraiLatihan.forEach((item, index) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td class="text-center fw-bold">${index + 1}</td>
+        <td class="fw-semibold">${item.namaStaf}</td>
+        <td class="fw-bold text-primary">${item.tajukKursus}</td>
+        <td><span class="badge bg-info text-dark">${item.jenisLatihan}</span></td>
+        <td>${item.tempat}</td>
+        <td>${item.anjuran}</td>
+        <td class="text-nowrap">${formatTarikh(item.tarikhMula)} <br> hingga <br> ${formatTarikh(item.tarikhTamat)}</td>
+        <td class="text-nowrap">${item.masaMula} - ${item.masaTamat}</td>
+        <td class="text-center"><span class="badge badge-jam">${item.jumlahJam} Jam</span></td>
+        <td class="text-center">
+          <button class="btn btn-danger btn-sm" onclick="padamRekod(${index})">&times;</button>
+        </td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
+
+  document.getElementById('latihanForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const tarikhMula = document.getElementById('tarikhMula').value;
+    const tarikhTamat = document.getElementById('tarikhTamat').value;
+    const masaMula = document.getElementById('masaMula').value;
+    const masaTamat = document.getElementById('masaTamat').value;
+
+    if (new Date(tarikhTamat) < new Date(tarikhMula)) {
+      alert("Tarikh tamat tidak boleh lebih awal daripada tarikh mula!");
+      return;
+    }
+
+    const jumlahJam = kiraJumlahJam(tarikhMula, tarikhTamat, masaMula, masaTamat);
+
+    const rekodBaharu = {
+      namaStaf: document.getElementById('namaStaf').value,
+      tajukKursus: document.getElementById('tajukKursus').value,
+      jenisLatihan: document.getElementById('jenisLatihan').value,
+      tempat: document.getElementById('tempat').value,
+      anjuran: document.getElementById('anjuran').value,
+      tarikhMula,
+      tarikhTamat,
+      masaMula,
+      masaTamat,
+      jumlahJam
+    };
+
+    senaraiLatihan.push(rekodBaharu);
+    localStorage.setItem('rekod_latihan_ipv', JSON.stringify(senaraiLatihan));
+    paparkanData();
+    this.reset();
+  });
+
+  function padamRekod(index) {
+    if (confirm("Adakah anda pasti mahu memadam rekod ini?")) {
+      senaraiLatihan.splice(index, 1);
+      localStorage.setItem('rekod_latihan_ipv', JSON.stringify(senaraiLatihan));
+      paparkanData();
+    }
+  }
+
+  function padamSemua() {
+    if (confirm("Adakah anda pasti mahu memadam SEMUA rekod?")) {
+      senaraiLatihan = [];
+      localStorage.removeItem('rekod_latihan_ipv');
+      paparkanData();
+    }
+  }
+
+  function eksportCSV() {
+    if (senaraiLatihan.length === 0) {
+      alert("Tiada data untuk dieksport.");
+      return;
+    }
+
+    let csvContent = "data:text/csv;charset=utf-8,No,Nama Kakitangan,Tajuk Kursus,Jenis Latihan,Tempat,Anjuran,Tarikh Mula,Tarikh Tamat,Masa Mula,Masa Tamat,Jumlah Jam\n";
+
+    senaraiLatihan.forEach((item, idx) => {
+      csvContent += `${idx + 1},"${item.namaStaf}","${item.tajukKursus}","${item.jenisLatihan}","${item.tempat}","${item.anjuran}","${item.tarikhMula}","${item.tarikhTamat}","${item.masaMula}","${item.masaTamat}",${item.jumlahJam}\n`;
+    });
+
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "Rekod_Latihan_Parasitologi_Hematologi_IPV.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  // Muat data awal
+  paparkanData();
+</script>
+</body>
+</html>
